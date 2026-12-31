@@ -34,7 +34,6 @@ a:hover, a:focus-visible, a.current {
   display: grid;
   grid-template-columns: max-content minmax(0, 1fr);
   column-gap: 1.125rem;
-  max-width: 65rem;
   min-height: calc(100vh - 4px);
   margin: 2px;
   padding-right: 1rem;
