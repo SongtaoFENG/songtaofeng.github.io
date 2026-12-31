@@ -1,0 +1,167 @@
+/* Songtao Feng — a responsive version of the traditional jemdoc layout. */
+:root {
+  --heading: #4a73b2;
+  --link: #224b8d;
+  --rule: #aaa;
+  --muted: #525e6b;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  color: #20242b;
+  background: #fff;
+  font: 1rem/1.4 Georgia, "Times New Roman", serif;
+}
+a { color: var(--link); text-decoration: none; }
+a:hover, a:focus-visible, a.current {
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+:focus-visible { outline: 2px solid var(--heading); outline-offset: 3px; }
+:target { scroll-margin-top: 1rem; }
+.skip {
+  position: fixed;
+  left: 1em;
+  top: -5em;
+  background: white;
+  padding: .5em 1em;
+  z-index: 1;
+}
+.skip:focus { top: 1em; }
+
+#tlayout {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  column-gap: 1.125rem;
+  max-width: 65rem;
+  min-height: calc(100vh - 4px);
+  margin: 2px;
+  padding-right: 1rem;
+}
+#layout-menu {
+  background: #f6f6f6;
+  border: 1px solid #ddd;
+  padding: .5rem .5rem 1.5rem;
+  font-size: 1rem;
+}
+.menu-category {
+  border-bottom: 1px solid gray;
+  margin: .8rem 0 0;
+  padding: .2em 0 .1em;
+  font-weight: bold;
+}
+.menu-item a {
+  display: block;
+  padding-left: .5em;
+  line-height: 1.5;
+  color: #416aa7;
+}
+.menu-item a.current { color: #022b6d; }
+.open-menu, .close-menu { display: none; }
+#layout-content { min-width: 0; overflow-wrap: anywhere; }
+#layout-content:focus { outline: none; }
+#toptitle {
+  border-bottom: 3px double gray;
+  padding-bottom: .35rem;
+  margin: .8rem 0 1.5rem;
+}
+h1, h2, h3 { color: var(--heading); line-height: 1.2; }
+h1 { margin: 0; font-size: 1.65rem; }
+h2 {
+  margin: 1.55rem 0 .4rem;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: .2em;
+  font-size: 1.25rem;
+}
+#toptitle + h2 { margin-top: 0; }
+h3 { margin: 1.2em 0 .45em; font-size: 1.1rem; }
+h2 + h3 { margin-top: .7em; }
+p { margin: 0 0 .85em; }
+
+/* jemdoc's img_left block keeps the portrait and address together. */
+.imgtable { border-collapse: collapse; }
+.imgtable + p { margin-top: 1.2rem; }
+.imgtable td { padding: 0; vertical-align: middle; }
+.imgtable td:first-child {
+  font-size: 0;
+  padding: 2px 1.25rem 2px .5rem;
+}
+.imgtable img {
+  display: block;
+  width: 220px;
+  height: auto;
+}
+.imgtable p:first-child { font-size: 1.16rem; }
+.imgtable p { text-wrap: balance; }
+.imgtable p:last-child, li p, dd p { margin: 0; }
+span[lang="zh-Hans"] {
+  display: inline-block;
+  margin-left: .45em;
+  font-family: "Songti SC", SimSun, serif;
+}
+ul, ol { margin: .55rem 0 1rem; padding-left: 1.65em; }
+ul { list-style: square; }
+p + ul { margin-top: -.5em; }
+li { padding-left: .16em; }
+li + li { margin-top: .24em; }
+ol li + li { margin-top: .85em; }
+li::marker { color: var(--muted); }
+dl { margin: .7rem 0 0; }
+dt { line-height: 1.35; }
+dd { margin: .12em 0 .82em; color: var(--muted); font-size: .94em; }
+dd p { text-wrap: pretty; }
+#footer {
+  margin-top: 2.7rem;
+  padding: .4rem 0 .65rem;
+  border-top: 1px solid #c9cfd6;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .4rem 1rem;
+  color: var(--muted);
+  font-size: .84rem;
+}
+
+/* The links expand in the page flow. No JavaScript is required. */
+@media screen and (max-width: 47rem) {
+  #tlayout { display: block; position: relative; min-height: 0; margin: 1rem auto; padding: 0 1.15rem; }
+  #layout-menu { border: 0; padding: 0; background: none; }
+  .open-menu, .close-menu {
+    position: absolute;
+    right: 1.15rem;
+    top: -.25rem;
+    padding: .5rem 0 .5rem 1rem;
+  }
+  .open-menu, #layout-menu:target .close-menu { display: block; }
+  .close-menu { right: 2.15rem; top: -.05rem; }
+  .menu-links, #layout-menu:target .open-menu { display: none; }
+  #layout-menu:target .menu-links {
+    display: block;
+    padding: .25rem 1rem 1.2rem;
+    margin-bottom: 1rem;
+    background: #f6f7f8;
+    border: 1px solid #d9dde2;
+  }
+  .menu-category:first-child { margin-top: 0; padding: .16rem 4rem .3rem 0; }
+  .menu-category { margin-top: .7rem; }
+  .menu-item a { padding: .32rem 0 .32rem .5rem; }
+  #toptitle { padding-right: 4rem; margin-bottom: 1.1rem; }
+  h1 { font-size: 1.72rem; }
+  .imgtable img { width: clamp(160px, 30vw, 220px); }
+}
+@media screen and (max-width: 33rem) {
+  .imgtable, .imgtable tbody, .imgtable tr, .imgtable td { display: block; text-align: center; }
+  .imgtable td:first-child { padding: 0; }
+  .imgtable img { width: clamp(150px, 45vw, 190px); margin: 0 auto .9rem; }
+  .imgtable p { margin-bottom: .48rem; }
+  ul, ol { padding-left: 1.25em; }
+  li + li { margin-top: .45em; }
+}
+@media print {
+  #tlayout { display: block; min-height: 0; padding: 0; margin: 0; }
+  #layout-menu, #footer, .skip { display: none; }
+  h2, h3, dt { break-after: avoid; }
+  li, .imgtable { break-inside: avoid; }
+  a { color: inherit; }
+}
